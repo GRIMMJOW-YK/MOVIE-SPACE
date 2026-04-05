@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Movie Space | Cinematic Universe</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 20%, #0a0f1e, #03050b);
+      color: #f0f3fa;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* animated gradient motion effect */
+    .bg-motion {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: radial-gradient(circle at 30% 10%, rgba(30, 20, 60, 0.6), rgba(0, 0, 0, 0.9));
+      animation: subtleShift 12s infinite alternate ease-in-out;
+    }
+
+    @keyframes subtleShift {
+      0% { background-position: 0% 0%; background-size: 100% 100%; opacity: 0.7; }
+      100% { background-position: 100% 20%; background-size: 120% 120%; opacity: 1; }
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0e1424;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ff6b4a;
+      border-radius: 12px;
+    }
+
+    /* container & layout */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* header / navbar */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(2px);
+    }
+    .logo h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #ffb347, #ff6b4a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      font-size: 0.85rem;
+      color: #ffb347;
+      letter-spacing: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #eef2ff;
+      font-weight: 500;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #ff9f4a;
+      transform: translateY(-2px);
+      display: inline-block;
+    }
+
+    /* search bar */
+    .search-wrapper {
+      margin: 40px 0 30px;
+      display: flex;
+      justify-content: center;
+    }
+    .search-box {
+      background: rgba(20, 25, 45, 0.8);
+      backdrop-filter: blur(12px);
+      border-radius: 80px;
+      padding: 6px 6px 6px 24px;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 550px;
+      border: 1px solid rgba(255, 160, 80, 0.4);
+      transition: all 0.3s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .search-box:focus-within {
+      border-color: #ff8c42;
+      box-shadow: 0 0 18px rgba(255, 140, 66, 0.3);
+      transform: scale(1.01);
+    }
+    .search-box i {
+      color: #ff9f4a;
+      font-size: 1.3rem;
+    }
+    .search-box input {
+      background: transparent;
+      border: none;
+      flex: 1;
+      padding: 14px 12px;
+      font-size: 1rem;
+      color: white;
+      outline: none;
+      font-weight: 500;
+    }
+    .search-box input::placeholder {
+      color: #9ca3cf;
+      font-weight: 400;
+    }
+    .search-box button {
+      background: #ff6b4a;
+      border: none;
+      padding: 10px 26px;
+      border-radius: 50px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .search-box button:hover {
+      background: #ff8c42;
+      transform: scale(0.96);
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin: 50px 0 30px 0;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(90deg, #ff8c42, #ff4d6d);
+      border-radius: 4px;
+    }
+
+    /* movie grid */
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 32px;
+      margin: 20px 0 30px;
+    }
+
+    /* movie card */
+    .movie-card {
+      background: rgba(15, 20, 35, 0.65);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(255, 140, 66, 0.2);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      animation: fadeUp 0.6s ease-out;
+    }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(35px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .movie-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: #ff8c42;
+      box-shadow: 0 28px 40px rgba(0,0,0,0.5), 0 0 0 2px rgba(255, 140, 66, 0.2);
+    }
+    .poster {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .movie-card:hover .poster {
+      transform: scale(1.03);
+    }
+    .movie-info {
+      padding: 20px 18px 22px;
+    }
+    .movie-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 10px;
+    }
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+    .stars {
+      color: #ffc107;
+      letter-spacing: 2px;
+    }
+    .rating-value {
+      background: #1e2a3a;
+      padding: 4px 10px;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+    /* cast section */
+    .cast-section {
+      margin-top: 18px;
+    }
+    .cast-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ffb347;
+      margin-bottom: 12px;
+    }
+    .cast-list {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .cast-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 70px;
+      transition: all 0.2s;
+    }
+    .cast-item img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ff8c42;
+      transition: 0.2s;
+    }
+    .cast-item span {
+      font-size: 0.7rem;
+      margin-top: 6px;
+      font-weight: 500;
+      text-align: center;
+    }
+    .cast-item:hover img {
+      transform: scale(1.1);
+      border-color: #ffbe76;
+    }
+
+    /* about + team sections */
+    .about-section, .team-section {
+      background: rgba(10, 14, 28, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 40px;
+      padding: 40px 36px;
+      margin: 50px 0;
+      border: 1px solid rgba(255, 140, 66, 0.25);
+      transition: 0.3s;
+    }
+    .about-section p {
+      font-size: 1.12rem;
+      line-height: 1.6;
+      color: #dfe6ff;
+      max-width: 85%;
+    }
+    .team-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+      margin-top: 32px;
+    }
+    .team-card {
+      text-align: center;
+      background: rgba(25, 32, 55, 0.7);
+      border-radius: 48px;
+      padding: 28px 24px;
+      width: 220px;
+      transition: 0.3s;
+      backdrop-filter: blur(4px);
+    }
+    .team-card:hover {
+      transform: translateY(-10px);
+      background: rgba(35, 42, 70, 0.9);
+    }
+    .team-card img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ff9f4a;
+      margin-bottom: 18px;
+    }
+    .team-card h4 {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    .team-card p {
+      color: #ffb77c;
+      font-weight: 500;
+    }
+
+    /* footer */
+    footer {
+      margin-top: 70px;
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      background: rgba(0,0,0,0.3);
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+    footer .heart {
+      color: #ff6b4a;
+    }
+    .motion-hover {
+      transition: all 0.2s;
+    }
+
+    /* no results */
+    .no-results {
+      text-align: center;
+      padding: 60px;
+      font-size: 1.5rem;
+      background: rgba(0,0,0,0.5);
+      border-radius: 40px;
+      width: 100%;
+    }
+
+    /* responsive */
+    @media (max-width: 780px) {
+      .navbar {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .nav-links {
+        gap: 20px;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .about-section p {
+        max-width: 100%;
+      }
+      .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      }
+      .search-box {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-motion"></div>
+
+<div class="container">
+  <!-- header -->
+  <nav class="navbar">
+    <div class="logo">
+      <h1>🎬 MOVIE SPACE</h1>
+      <span>IMDb pulse · infinite stories</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#movies-section"><i class="fas fa-film"></i> Movies</a></li>
+      <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+      <li><a href="#team"><i class="fas fa-users"></i> Support Team</a></li>
+    </ul>
+  </nav>
+
+  <!-- search bar -->
+  <div class="search-wrapper">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search by movie title or cast name... (e.g., Inception, DiCaprio)">
+      <button id="searchBtn"><i class="fas fa-arrow-right"></i> Filter</button>
+    </div>
+  </div>
+
+  <!-- Movies Section -->
+  <div id="movies-section">
+    <div class="section-title"><i class="fas fa-ticket-alt"></i>  cinematic universe & ratings</div>
+    <div id="moviesContainer" class="movies-grid">
+      <!-- dynamic movie cards injected here -->
+    </div>
+  </div>
+
+  <!-- About Us Section -->
+  <section id="about">
+    <div class="about-section">
+      <div class="section-title" style="margin-top:0;">📖 about movie space</div>
+      <p>Welcome to <strong>Movie Space</strong> — your ultimate cinematic hub inspired by IMDb. We bring you handpicked movies with authentic ratings, detailed cast info, and stunning visuals. Our mission is to celebrate cinema and connect fans with the artists behind the magic. Every rating, every face, every story matters. <i class="fas fa-heart heart"></i></p>
+      <p style="margin-top: 18px;">Explore, search, and fall in love with movies like never before. Motion effects, immersive UI, and real-time filtering — all crafted for true cinephiles.</p>
+    </div>
+  </section>
+
+  <!-- Support Team Section -->
+  <section id="team">
+    <div class="team-section">
+      <div class="section-title" style="margin-top:0;">🤝 all support team</div>
+      <div class="team-grid" id="teamGrid">
+        <!-- dynamic team members -->
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Movie Space — Crafted with <i class="fas fa-heart heart motion-hover"></i> by <strong>Yk</strong> | All Rights Reserved</p>
+    <p style="font-size: 0.8rem; margin-top: 12px;"><i class="fas fa-sync-alt"></i> immersive motion effects · realtime search · cinematic experience</p>
+  </footer>
+</div>
+
+<script>
+  // ---------- MOVIE DATABASE (with cast photos, ratings, posters) ----------
+  const moviesData = [
+    {
+      id: 1,
+      title: "Inception",
+      rating: 8.8,
+      poster: "https://picsum.photos/id/104/300/450",  // dramatic landscape for demo, but rich vibe
+      cast: [
+        { name: "Leonardo DiCaprio", photo: "https://i.pravatar.cc/100?img=7" },
+        { name: "Joseph Gordon-Levitt", photo: "https://i.pravatar.cc/100?img=13" },
+        { name: "Elliot Page", photo: "https://i.pravatar.cc/100?img=29" }
+      ]
+    },
+    {
+      id: 2,
+      title: "The Dark Knight",
+      rating: 9.0,
+      poster: "https://picsum.photos/id/20/300/450",
+      cast: [
+        { name: "Christian Bale", photo: "https://i.pravatar.cc/100?img=11" },
+        { name: "Heath Ledger", photo: "https://i.pravatar.cc/100?img=3" },
+        { name: "Aaron Eckhart", photo: "https://i.pravatar.cc/100?img=16" }
+      ]
+    },
+    {
+      id: 3,
+      title: "Interstellar",
+      rating: 8.6,
+      poster: "https://picsum.photos/id/22/300/450",
+      cast: [
+        { name: "Matthew McConaughey", photo: "https://i.pravatar.cc/100?img=8" },
+        { name: "Anne Hathaway", photo: "https://i.pravatar.cc/100?img=21" },
+        { name: "Jessica Chastain", photo: "https://i.pravatar.cc/100?img=26" }
+      ]
+    },
+    {
+      id: 4,
+      title: "Parasite",
+      rating: 8.5,
+      poster: "https://picsum.photos/id/106/300/450",
+      cast: [
+        { name: "Song Kang-ho", photo: "https://i.pravatar.cc/100?img=31" },
+        { name: "Lee Sun-kyun", photo: "https://i.pravatar.cc/100?img=41" },
+        { name: "Cho Yeo-jeong", photo: "https://i.pravatar.cc/100?img=38" }
+      ]
+    },
+    {
+      id: 5,
+      title: "Joker",
+      rating: 8.7,
+      poster: "https://picsum.photos/id/169/300/450",
+      cast: [
+        { name: "Joaquin Phoenix", photo: "https://i.pravatar.cc/100?img=9" },
+        { name: "Robert De Niro", photo: "https://i.pravatar.cc/100?img=12" },
+        { name: "Zazie Beetz", photo: "https://i.pravatar.cc/100?img=33" }
+      ]
+    },
+    {
+      id: 6,
+      title: "Avengers: Endgame",
+      rating: 8.4,
+      poster: "https://picsum.photos/id/155/300/450",
+      cast: [
+        { name: "Robert Downey Jr.", photo: "https://i.pravatar.cc/100?img=4" },
+        { name: "Chris Evans", photo: "https://i.pravatar.cc/100?img=18" },
+        { name: "Scarlett Johansson", photo: "https://i.pravatar.cc/100?img=27" }
+      ]
+    },
+    {
+      id: 7,
+      title: "Dune: Part Two",
+      rating: 8.9,
+      poster: "https://picsum.photos/id/116/300/450",
+      cast: [
+        { name: "Timothée Chalamet", photo: "https://i.pravatar.cc/100?img=15" },
+        { name: "Zendaya", photo: "https://i.pravatar.cc/100?img=42" },
+        { name: "Rebecca Ferguson", photo: "https://i.pravatar.cc/100?img=23" }
+      ]
+    },
+    {
+      id: 8,
+      title: "Oppenheimer",
+      rating: 8.8,
+      poster: "https://picsum.photos/id/15/300/450",
+      cast: [
+        { name: "Cillian Murphy", photo: "https://i.pravatar.cc/100?img=5" },
+        { name: "Emily Blunt", photo: "https://i.pravatar.cc/100?img=17" },
+        { name: "Matt Damon", photo: "https://i.pravatar.cc/100?img=45" }
+      ]
+    }
+  ];
+
+  // Support Team Data (with photos)
+  const supportTeam = [
+    { name: "Yash Kumar", role: "Founder & Creative Director", photo: "https://i.pravatar.cc/140?img=55" },
+    { name: "Maya Roy", role: "Head of Support", photo: "https://i.pravatar.cc/140?img=47" },
+    { name: "Alex Rivera", role: "Lead Curator", photo: "https://i.pravatar.cc/140?img=62" },
+    { name: "Sophia Chen", role: "Community Manager", photo: "https://i.pravatar.cc/140?img=35" }
+  ];
+
+  // Helper: render star rating
+  function renderStars(rating) {
+    const fullStars = Math.floor(rating);
+    const halfStar = (rating % 1) >= 0.5;
+    let starsHtml = '';
+    for (let i = 0; i < fullStars; i++) starsHtml += '<i class="fas fa-star"></i>';
+    if (halfStar) starsHtml += '<i class="fas fa-star-half-alt"></i>';
+    const remaining = 5 - Math.ceil(rating);
+    for (let i = 0; i < remaining; i++) starsHtml += '<i class="far fa-star"></i>';
+    return starsHtml;
+  }
+
+  // Render movies based on search filter (title or cast name)
+  function renderMovies(filterText = '') {
+    const container = document.getElementById('moviesContainer');
+    if (!container) return;
+    const lowerFilter = filterText.toLowerCase().trim();
+    let filteredMovies = moviesData;
+    
+    if (lowerFilter !== '') {
+      filteredMovies = moviesData.filter(movie => {
+        // search by title
+        if (movie.title.toLowerCase().includes(lowerFilter)) return true;
+        // search by cast name
+        const castMatch = movie.cast.some(actor => actor.name.toLowerCase().includes(lowerFilter));
+        return castMatch;
+      });
+    }
+    
+    if (filteredMovies.length === 0) {
+      container.innerHTML = `<div class="no-results"><i class="fas fa-film-slash"></i> No movies found for "${escapeHtml(filterText)}" <br> 🎬 Try another title or actor!</div>`;
+      return;
+    }
+    
+    container.innerHTML = filteredMovies.map(movie => {
+      // generate cast HTML
+      const castHtml = movie.cast.map(actor => `
+        <div class="cast-item">
+          <img src="${actor.photo}" alt="${actor.name}" loading="lazy" onerror="this.src='https://i.pravatar.cc/100?img=1'">
+          <span>${actor.name.split(' ')[0]}</span>
+        </div>
+      `).join('');
+      
+      const starsHtml = renderStars(movie.rating);
+      
+      return `
+        <div class="movie-card">
+          <img class="poster" src="${movie.poster}" alt="${movie.title} poster" loading="lazy" onerror="this.src='https://picsum.photos/id/100/300/450'">
+          <div class="movie-info">
+            <div class="movie-title">${escapeHtml(movie.title)}</div>
+            <div class="rating">
+              <div class="stars">${starsHtml}</div>
+              <div class="rating-value">IMDb ${movie.rating}/10</div>
+            </div>
+            <div class="cast-section">
+              <div class="cast-title"><i class="fas fa-users"></i> lead cast</div>
+              <div class="cast-list">
+                ${castHtml}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    
+    // re-apply entrance animation after render (simulate fresh motion)
+    const cards = document.querySelectorAll('.movie-card');
+    cards.forEach((card, idx) => {
+      card.style.animation = 'none';
+      setTimeout(() => {
+        card.style.animation = 'fadeUp 0.5s ease-out forwards';
+      }, 10);
+    });
+  }
+  
+  // small XSS protection
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+  
+  // render support team cards
+  function renderSupportTeam() {
+    const teamContainer = document.getElementById('teamGrid');
+    if (!teamContainer) return;
+    teamContainer.innerHTML = supportTeam.map(member => `
+      <div class="team-card">
+        <img src="${member.photo}" alt="${member.name}" loading="lazy" onerror="this.src='https://i.pravatar.cc/140?img=99'">
+        <h4>${escapeHtml(member.name)}</h4>
+        <p>${escapeHtml(member.role)}</p>
+        <i class="fas fa-headset" style="color:#ffb347; margin-top:12px; display:inline-block;"></i>
+      </div>
+    `).join('');
+  }
+  
+  // ------ MOTION EFFECT & SEARCH LOGIC + SMOOTH SCROLL ------
+  function initSearch() {
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    
+    function performSearch() {
+      const query = searchInput.value;
+      renderMovies(query);
+      // optional: add motion ripple to search
+      const searchBoxDiv = document.querySelector('.search-box');
+      if (searchBoxDiv) {
+        searchBoxDiv.style.transform = 'scale(0.99)';
+        setTimeout(() => { if(searchBoxDiv) searchBoxDiv.style.transform = ''; }, 150);
+      }
+    }
+    
+    searchBtn.addEventListener('click', performSearch);
+    searchInput.addEventListener('keyup', (e) => {
+      if (e.key === 'Enter') performSearch();
+    });
+  }
+  
+  // Intersection Observer for extra motion on about & team? optional: simple fade in on scroll
+  function addScrollReveal() {
+    const sections = document.querySelectorAll('.about-section, .team-section, .section-title');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0px)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -20px 0px' });
+    
+    sections.forEach(section => {
+      section.style.opacity = '0';
+      section.style.transform = 'translateY(25px)';
+      section.style.transition = 'opacity 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.6s ease';
+      observer.observe(section);
+    });
+  }
+  
+  // add background mouse parallax motion? additional micro-motion effect
+  function addMicroMotion() {
+    document.body.addEventListener('mousemove', (e) => {
+      const moveX = (e.clientX - window.innerWidth / 2) / 70;
+      const moveY = (e.clientY - window.innerHeight / 2) / 70;
+      const bgMotion = document.querySelector('.bg-motion');
+      if (bgMotion) {
+        bgMotion.style.transform = `translate(${moveX * 0.5}px, ${moveY * 0.5}px)`;
+      }
+    });
+  }
+  
+  // smooth nav scroll
+  function setupSmoothScroll() {
+    const links = document.querySelectorAll('.nav-links a');
+    links.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (targetId === 'movies-section') {
+          document.getElementById('movies-section')?.scrollIntoView({ behavior: 'smooth' });
+        } else if (targetId === 'about') {
+          document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+        } else if (targetId === 'team') {
+          document.getElementById('team')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  }
+  
+  // Add hero animation effect on window load
+  window.addEventListener('DOMContentLoaded', () => {
+    renderMovies('');  // initial full list
+    renderSupportTeam();
+    initSearch();
+    addScrollReveal();
+    setupSmoothScroll();
+    addMicroMotion();
+    
+    // Additional motion effect: floating animation for movie cards container
+    const containerGrid = document.querySelector('.movies-grid');
+    if (containerGrid) {
+      containerGrid.style.animation = 'fadeUp 0.5s ease-out';
+    }
+    
+    // small preloader-like feel for dynamic content
+    console.log('Movie Space ready — immersive motion activated | All Rights Reserved by Yk');
+  });
+</script>
+</body>
+</html>
